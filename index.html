@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Digital — Creative Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --bg2: #111118;
+            --purple: #7c3aed;
+            --purple2: #a78bfa;
+            --cyan: #06b6d4;
+            --cyan2: #22d3ee;
+            --white: #f1f1f6;
+            --muted: #9ca3af;
+            --glass-bg: rgba(255, 255, 255, 0.025);
+            --glass-border: rgba(255, 255, 255, 0.07);
+            --glass-bg2: rgba(255, 255, 255, 0.04);
+            --radius: 18px;
+            --radius-sm: 12px;
+            --radius-pill: 50px;
+            --transition: 0.35s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            --shadow-glow: 0 0 40px rgba(124, 58, 237, 0.3), 0 0 80px rgba(124, 58, 237, 0.1);
+            --shadow-cyan: 0 0 30px rgba(6, 182, 212, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: #7c3aed33 transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7c3aed44;
+            border-radius: 10px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ─── CANVAS PARTICLES ─── */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ─── NAVBAR ─── */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: var(--transition);
+            background: transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 10px 32px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+        }
+        .nav-logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #c4b5fd, #7c3aed, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 1001;
+            position: relative;
+        }
+        .nav-pill {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(22, 22, 30, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: var(--radius-pill);
+            padding: 6px 8px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+        .nav-pill a {
+            padding: 10px 20px;
+            border-radius: var(--radius-pill);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            color: #b0b0c0;
+            white-space: nowrap;
+            font-family: 'DM Sans', sans-serif;
+            letter-spacing: 0.01em;
+        }
+        .nav-pill a.active,
+        .nav-pill a:hover {
+            background: var(--purple);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.45);
+        }
+        .nav-socials {
+            display: flex;
+            gap: 10px;
+            z-index: 1001;
+            position: relative;
+        }
+        .nav-socials a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        .nav-socials a:hover {
+            background: var(--purple);
+            border-color: var(--purple);
+            color: #fff;
+            box-shadow: 0 0 24px rgba(124, 58, 237, 0.5);
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+        .hamburger span {
+            width: 26px;
+            height: 2.5px;
+            background: #fff;
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+        .hamburger.open span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.open span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ─── SECTIONS ─── */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 32px;
+        }
+        .section-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--purple2);
+            margin-bottom: 12px;
+            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.03em;
+        }
+        .section-title .gradient {
+            background: linear-gradient(135deg, #c4b5fd, #7c3aed, #06b6d4, #22d3ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-content {
+            max-width: 750px;
+        }
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.04em;
+            margin-bottom: 20px;
+        }
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, #f0e6ff, #c4b5fd, #7c3aed, #06b6d4, #67e8f9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradientShift 5s ease-in-out infinite;
+        }
+        @keyframes gradientShift {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            25% {
+                background-position: 100% 0%;
+            }
+            50% {
+                background-position: 100% 100%;
+            }
+            75% {
+                background-position: 0% 100%;
+            }
+        }
+        .hero p {
+            font-size: 1.15rem;
+            color: #b0b0c8;
+            margin-bottom: 32px;
+            max-width: 540px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            padding: 14px 30px;
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: 'DM Sans', sans-serif;
+            letter-spacing: 0.01em;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: var(--purple);
+            color: #fff;
+            box-shadow: 0 8px 30px rgba(124, 58, 237, 0.4);
+        }
+        .btn-primary:hover {
+            background: #6d28d9;
+            box-shadow: 0 12px 40px rgba(124, 58, 237, 0.55);
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+        }
+        .btn-outline:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            box-shadow: var(--shadow-cyan);
+            transform: translateY(-2px);
+        }
+
+        /* ─── GLASS CARDS ─── */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: var(--transition);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        }
+        .glass-card:hover {
+            border-color: rgba(124, 58, 237, 0.4);
+            box-shadow: var(--shadow-glow);
+            transform: translateY(-4px);
+            background: var(--glass-bg2);
+        }
+
+        /* ─── SERVICES ─── */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .service-card {
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card .icon-wrap {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            background: rgba(124, 58, 237, 0.15);
+            color: var(--purple2);
+            transition: var(--transition);
+        }
+        .service-card:hover .icon-wrap {
+            background: var(--purple);
+            color: #fff;
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.5);
+        }
+        .service-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+        .service-card p {
+            color: #a0a0b8;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ─── PROJECTS CAROUSEL ─── */
+        .carousel-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 40px;
+            min-height: 380px;
+            perspective: 1200px;
+        }
+        .carousel-deck {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 340px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .project-card {
+            position: absolute;
+            width: 320px;
+            max-width: 85vw;
+            min-height: 260px;
+            background: #13131d;
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backface-visibility: hidden;
+            will-change: transform;
+        }
+        .project-card .cat {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--cyan);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .project-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+        .project-card p {
+            color: #999;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        .project-card .card-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+            box-shadow: inset 0 0 60px rgba(124, 58, 237, 0.15);
+        }
+        .project-card.active-card .card-glow {
+            opacity: 1;
+        }
+        .carousel-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            z-index: 10;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .carousel-btn:hover {
+            background: var(--purple);
+            border-color: var(--purple);
+            box-shadow: 0 0 25px rgba(124, 58, 237, 0.5);
+        }
+
+        /* ─── TEAM CAROUSEL ─── */
+        .team-carousel-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 40px;
+            gap: 16px;
+            perspective: 1000px;
+        }
+        .team-track {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform-style: preserve-3d;
+        }
+        .team-card {
+            flex-shrink: 0;
+            width: 200px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background: rgba(20, 20, 30, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: var(--radius);
+            padding: 20px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transform: scale(0.85);
+            opacity: 0.55;
+            filter: blur(1px);
+        }
+        .team-card.center {
+            transform: scale(1.15);
+            opacity: 1;
+            filter: blur(0);
+            z-index: 5;
+            border-color: rgba(124, 58, 237, 0.5);
+            box-shadow: var(--shadow-glow);
+        }
+        .team-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+        .team-card.center img {
+            border-color: var(--purple);
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.4);
+        }
+        .team-card h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+        .team-card span {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* ─── STATS ─── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 32px 20px;
+        }
+        .stat-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c4b5fd, #7c3aed, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            color: #a0a0b8;
+            font-size: 0.9rem;
+        }
+
+        /* ─── TESTIMONIALS ─── */
+        .testimonial-slide {
+            display: none;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            animation: fadeSlide 0.5s ease;
+        }
+        .testimonial-slide.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .stars {
+            color: #fbbf24;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+        .testimonial-slide p {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #d0d0e0;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+        .testimonial-slide .author {
+            font-weight: 700;
+            color: #fff;
+        }
+        .testimonial-slide .role {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* ─── CONTACT ─── */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 40px;
+            align-items: start;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            transition: var(--transition);
+            resize: vertical;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--purple);
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .contact-form textarea {
+            min-height: 120px;
+        }
+        .contact-info-card {
+            padding: 24px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .contact-info-card i {
+            font-size: 1.3rem;
+            color: var(--purple2);
+            width: 40px;
+            text-align: center;
+        }
+
+        /* ─── FOOTER ─── */
+        .footer {
+            padding: 60px 32px 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(10, 10, 15, 0.6);
+            position: relative;
+            z-index: 1;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+        .footer-logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c4b5fd, #7c3aed, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+        .footer a {
+            color: #b0b0c0;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: block;
+            margin-bottom: 8px;
+        }
+        .footer a:hover {
+            color: var(--cyan);
+        }
+        .footer h4 {
+            margin-bottom: 14px;
+            font-size: 1rem;
+        }
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .footer-socials a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1rem;
+            color: #ccc;
+        }
+        .footer-socials a:hover {
+            background: var(--purple);
+            border-color: var(--purple);
+            color: #fff;
+            box-shadow: 0 0 28px rgba(124, 58, 237, 0.6);
+            animation: glowPulse 1.5s ease-in-out infinite;
+        }
+        @keyframes glowPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(124, 58, 237, 0.7), 0 0 70px rgba(6, 182, 212, 0.3);
+            }
+        }
+        .footer-bottom {
+            text-align: center;
+            color: #666;
+            font-size: 0.85rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        /* ─── ADMIN PANEL ─── */
+        .admin-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .admin-overlay.visible {
+            display: flex;
+        }
+        .admin-panel {
+            background: #14141f;
+            border-radius: var(--radius);
+            padding: 32px;
+            width: 90vw;
+            max-width: 800px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+        }
+        .admin-panel h2 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        .admin-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .admin-tab {
+            padding: 10px 20px;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: transparent;
+            color: #ccc;
+            font-family: 'DM Sans', sans-serif;
+            transition: var(--transition);
+            font-size: 0.85rem;
+        }
+        .admin-tab.active {
+            background: var(--purple);
+            border-color: var(--purple);
+            color: #fff;
+        }
+        .admin-content-pane {
+            display: none;
+        }
+        .admin-content-pane.active {
+            display: block;
+        }
+        .admin-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .admin-item button {
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: #fff;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+        .admin-item button:hover {
+            background: #ef4444;
+            border-color: #ef4444;
+        }
+        .admin-item button.edit-btn:hover {
+            background: var(--cyan);
+            border-color: var(--cyan);
+        }
+        .admin-form input,
+        .admin-form textarea {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'DM Sans', sans-serif;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        .admin-form button {
+            padding: 10px 22px;
+            border-radius: var(--radius-pill);
+            background: var(--purple);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .admin-form button:hover {
+            background: #6d28d9;
+        }
+        .admin-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #fff;
+            z-index: 10001;
+            background: none;
+            border: none;
+            transition: var(--transition);
+        }
+        .admin-close:hover {
+            color: #ef4444;
+        }
+        .password-modal {
+            background: #1a1a28;
+            padding: 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .password-modal input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            margin: 12px 0;
+            text-align: center;
+        }
+        .password-modal button {
+            padding: 10px 28px;
+            border-radius: var(--radius-pill);
+            background: var(--purple);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .team-card {
+                width: 150px;
+            }
+            .team-card img {
+                width: 60px;
+                height: 60px;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-pill {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 50%;
+                transform: translateX(-50%);
+                flex-direction: column;
+                gap: 2px;
+                padding: 8px;
+                border-radius: var(--radius);
+                width: 85vw;
+                background: rgba(18, 18, 28, 0.95);
+                z-index: 1000;
+            }
+            .nav-pill.open {
+                display: flex;
+            }
+            .nav-pill a {
+                padding: 12px 20px;
+                border-radius: var(--radius-sm);
+                text-align: center;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .nav-socials {
+                gap: 6px;
+            }
+            .nav-socials a {
+                width: 32px;
+                height: 32px;
+                font-size: 0.75rem;
+            }
+            section {
+                padding: 70px 16px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .carousel-deck {
+                height: 300px;
+            }
+            .project-card {
+                width: 260px;
+                min-height: 220px;
+                padding: 20px 16px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-socials {
+                justify-content: center;
+            }
+            .team-card {
+                width: 120px;
+                padding: 14px 10px;
+            }
+            .team-card img {
+                width: 50px;
+                height: 50px;
+            }
+            .team-card.center {
+                transform: scale(1.05);
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 480px) {
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .project-card {
+                width: 220px;
+                min-height: 200px;
+            }
+            .team-card {
+                width: 100px;
+                padding: 10px 6px;
+            }
+            .team-card img {
+                width: 40px;
+                height: 40px;
+            }
+            .team-card h4 {
+                font-size: 0.8rem;
+            }
+            .team-card span {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── PARTICLE CANVAS ─── -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ─── NAVBAR ─── -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">Nexus<span style="font-weight:400;">Digital</span></a>
+        <div class="nav-pill" id="navPill">
+            <a href="#home" class="active" data-section="home">Home</a>
+            <a href="#services" data-section="services">Services</a>
+            <a href="#projects" data-section="projects">Projects</a>
+            <a href="#team" data-section="team">Team</a>
+            <a href="#contact" data-section="contact">Contact</a>
+        </div>
+        <div class="nav-socials">
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- ─── HERO ─── -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="section-label">✦ Digital Innovation Studio</p>
+            <h1>We Build <span class="gradient">Digital Products</span> That Matter</h1>
+            <p>From cutting-edge web applications to AI-powered solutions — we craft digital experiences that drive real business growth and captivate audiences worldwide.</p>
+            <div class="btn-group">
+                <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket"></i> Explore Our Work</a>
+                <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Start a Project</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── SERVICES ─── -->
+    <section id="services">
+        <div class="container">
+            <p class="section-label">✦ What We Offer</p>
+            <h2 class="section-title">Our <span class="gradient">Services</span></h2>
+            <div class="services-grid">
+                <div class="glass-card service-card">
+                    <div class="icon-wrap"><i class="fas fa-code"></i></div>
+                    <h3>Web Development</h3>
+                    <p>High-performance web apps built with modern frameworks, optimized for speed and scalability.</p>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="icon-wrap"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>App Development</h3>
+                    <p>Native & cross-platform mobile apps delivering seamless user experiences on every device.</p>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="icon-wrap"><i class="fas fa-palette"></i></div>
+                    <h3>UI/UX Design</h3>
+                    <p>Human-centered design that blends aesthetics with functionality for maximum engagement.</p>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="icon-wrap"><i class="fas fa-chart-line"></i></div>
+                    <h3>SEO Optimization</h3>
+                    <p>Data-driven SEO strategies that boost organic traffic and improve search visibility.</p>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="icon-wrap"><i class="fas fa-brain"></i></div>
+                    <h3>AI Solutions</h3>
+                    <p>Custom AI/ML integrations including chatbots, recommendation engines, and predictive analytics.</p>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="icon-wrap"><i class="fas fa-cloud"></i></div>
+                    <h3>Cloud Hosting</h3>
+                    <p>Reliable cloud infrastructure with 99.9% uptime, auto-scaling, and top-tier security.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── PROJECTS CAROUSEL ─── -->
+    <section id="projects">
+        <div class="container">
+            <p class="section-label">✦ Recent Work</p>
+            <h2 class="section-title">Featured <span class="gradient">Projects</span></h2>
+            <div class="carousel-wrapper">
+                <button class="carousel-btn" id="projPrev" aria-label="Previous"><i class="fas fa-arrow-left"></i></button>
+                <div class="carousel-deck" id="projDeck"></div>
+                <button class="carousel-btn" id="projNext" aria-label="Next"><i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── TEAM CAROUSEL ─── -->
+    <section id="team">
+        <div class="container">
+            <p class="section-label">✦ Meet The Crew</p>
+            <h2 class="section-title">Our <span class="gradient">Team</span></h2>
+            <div class="team-carousel-wrap">
+                <button class="carousel-btn" id="teamPrev" aria-label="Previous"><i class="fas fa-arrow-left"></i></button>
+                <div class="team-track" id="teamTrack"></div>
+                <button class="carousel-btn" id="teamNext" aria-label="Next"><i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── STATS ─── -->
+    <section id="stats">
+        <div class="container">
+            <p class="section-label">✦ By The Numbers</p>
+            <h2 class="section-title">Our <span class="gradient">Impact</span></h2>
+            <div class="stats-grid">
+                <div class="glass-card stat-card"><div class="stat-number" data-target="250">0</div><div class="stat-label">Projects Done</div></div>
+                <div class="glass-card stat-card"><div class="stat-number" data-target="180">0</div><div class="stat-label">Happy Clients</div></div>
+                <div class="glass-card stat-card"><div class="stat-number" data-target="12">0</div><div class="stat-label">Years Experience</div></div>
+                <div class="glass-card stat-card"><div class="stat-number" data-target="45">0</div><div class="stat-label">Team Members</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── TESTIMONIALS ─── -->
+    <section id="testimonials">
+        <div class="container">
+            <p class="section-label">✦ Client Love</p>
+            <h2 class="section-title" style="text-align:center;">What <span class="gradient">Clients Say</span></h2>
+            <div id="testimonialContainer" style="margin-top:32px;min-height:180px;"></div>
+            <div style="text-align:center;margin-top:16px;display:flex;gap:10px;justify-content:center;" id="testDots"></div>
+        </div>
+    </section>
+
+    <!-- ─── CONTACT ─── -->
+    <section id="contact">
+        <div class="container">
+            <p class="section-label">✦ Get In Touch</p>
+            <h2 class="section-title">Let's <span class="gradient">Talk</span></h2>
+            <div class="contact-grid">
+                <form class="contact-form glass-card" id="contactForm">
+                    <input type="text" id="cfName" placeholder="Your Name" required>
+                    <input type="email" id="cfEmail" placeholder="Your Email" required>
+                    <textarea id="cfMessage" placeholder="Tell us about your project..." required></textarea>
+                    <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                    <p id="formFeedback" style="text-align:center;margin-top:10px;font-size:0.85rem;color:var(--cyan2);display:none;"></p>
+                </form>
+                <div>
+                    <div class="glass-card contact-info-card">
+                        <i class="fas fa-envelope"></i>
+                        <div><strong>Email</strong><br><span style="color:#b0b0c0;">hello@nexusdigital.com</span></div>
+                    </div>
+                    <div class="glass-card contact-info-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div><strong>Location</strong><br><span style="color:#b0b0c0;">San Francisco, CA</span></div>
+                    </div>
+                    <div class="glass-card contact-info-card">
+                        <i class="fas fa-phone"></i>
+                        <div><strong>Phone</strong><br><span style="color:#b0b0c0;">+1 (555) 987-6543</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">NexusDigital</div>
+                <p style="color:#999;font-size:0.9rem;margin-top:6px;">We craft digital experiences that inspire, engage, and convert. Your vision, our expertise.</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#team">Team</a><a href="#contact">Contact</a>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <a href="#services">Web Dev</a><a href="#services">App Dev</a><a href="#services">UI/UX</a><a href="#services">SEO</a><a href="#services">AI Solutions</a>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <a href="mailto:hello@nexusdigital.com">hello@nexusdigital.com</a>
+                <a href="#">San Francisco, CA</a>
+                <a href="tel:+15559876543">+1 (555) 987-6543</a>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 NexusDigital. All rights reserved. Crafted with ❤️</div>
+    </footer>
+
+    <!-- ─── ADMIN OVERLAY ─── -->
+    <div class="admin-overlay" id="adminOverlay">
+        <button class="admin-close" id="adminClose">&times;</button>
+        <div id="adminContent"></div>
+    </div>
+
+    <script>
+        (function() {
+            // ─────────────────── DATA STORE ───────────────────
+            const LS_KEYS = {
+                messages: 'nexus_messages',
+                projects: 'nexus_projects',
+                team: 'nexus_team'
+            };
+
+            function getStore(key, fallback) {
+                try {
+                    const d = localStorage.getItem(key);
+                    return d ? JSON.parse(d) : fallback;
+                } catch { return fallback; }
+            }
+
+            function setStore(key, val) {
+                localStorage.setItem(key, JSON.stringify(val));
+            }
+
+            const defaultProjects = [
+                { id: 1, name: 'FinTech Dashboard', cat: 'Web App', desc: 'Real-time financial analytics platform with AI-driven insights.' },
+                { id: 2, name: 'EcoTrack Mobile', cat: 'Mobile App', desc: 'Sustainability tracker app with gamified carbon footprint monitoring.' },
+                { id: 3, name: 'LuxeBrand Redesign', cat: 'UI/UX Design', desc: 'Complete brand identity and e-commerce experience overhaul.' },
+                { id: 4, name: 'MediConnect', cat: 'Web App', desc: 'Telemedicine platform connecting patients with specialists globally.' },
+                { id: 5, name: 'CloudForge', cat: 'Cloud Hosting', desc: 'Scalable cloud infrastructure migration for enterprise client.' },
+                { id: 6, name: 'AI ChatGen', cat: 'AI Solutions', desc: 'Custom NLP chatbot handling 50k+ customer queries daily.' },
+            ];
+
+            const defaultTeam = [
+                { id: 1, name: 'Alex Morgan', role: 'CEO & Founder',
+                    img: 'https://picsum.photos/seed/team1/200/200' },
+                { id: 2, name: 'Sophia Chen', role: 'Lead Developer',
+                img: 'https://picsum.photos/seed/team2/200/200' },
+                { id: 3, name: 'Marcus Webb', role: 'UI/UX Designer',
+                img: 'https://picsum.photos/seed/team3/200/200' },
+                { id: 4, name: 'Priya Kapoor', role: 'AI Engineer', img: 'https://picsum.photos/seed/team4/200/200' },
+                { id: 5, name: 'David Okafor', role: 'DevOps Lead',
+                img: 'https://picsum.photos/seed/team5/200/200' },
+                { id: 6, name: 'Lena Fischer', role: 'Project Manager',
+                    img: 'https://picsum.photos/seed/team6/200/200' },
+            ];
+
+            let projects = getStore(LS_KEYS.projects, defaultProjects);
+            let team = getStore(LS_KEYS.team, defaultTeam);
+            let messages = getStore(LS_KEYS.messages, []);
+
+            function persistAll() {
+                setStore(LS_KEYS.projects, projects);
+                setStore(LS_KEYS.team, team);
+                setStore(LS_KEYS.messages, messages);
+            }
+
+            // Ensure defaults if empty
+            if (!projects.length) { projects = defaultProjects;
+                persistAll(); }
+            if (!team.length) { team = defaultTeam;
+                persistAll(); }
+
+            // ─────────────────── PARTICLES ───────────────────
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const particleCount = 80;
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            class Particle {
+                constructor() {
+                    this.reset(true);
+                }
+                reset(initial) {
+                    this.x = Math.random() * canvas.width;
+                    this.y = initial ? Math.random() * canvas.height : canvas.height + 20;
+                    this.size = Math.random() * 2.2 + 0.6;
+                    this.speedY = Math.random() * 0.7 + 0.2;
+                    this.speedX = (Math.random() - 0.5) * 0.4;
+                    this.opacity = Math.random() * 0.6 + 0.15;
+                    this.pulseSpeed = Math.random() * 0.02 + 0.005;
+                    this.pulseOffset = Math.random() * Math.PI * 2;
+                }
+                update() {
+                    this.y -= this.speedY;
+                    this.x += this.speedX;
+                    this.opacity += Math.sin(Date.now() * this.pulseSpeed + this.pulseOffset) * 0.003;
+                    this.opacity = Math.max(0.08, Math.min(0.75, this.opacity));
+                    if (this.y < -20 || this.x < -20 || this.x > canvas.width + 20) this.reset(false);
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    const hue = 260 + Math.random() * 40;
+                    ctx.fillStyle = `hsla(${hue}, 70%, 65%, ${this.opacity})`;
+                    ctx.fill();
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = `hsla(${hue}, 70%, 60%, ${this.opacity * 0.7})`;
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+            }
+
+            for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => { p.update();
+                    p.draw(); });
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+
+            // ─────────────────── NAVBAR ───────────────────
+            const navbar = document.getElementById('navbar');
+            const navPill = document.getElementById('navPill');
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = navPill.querySelectorAll('a');
+
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('scrolled', window.scrollY > 40);
+                updateActiveNav();
+            });
+
+            function updateActiveNav() {
+                const sections = ['home', 'services', 'projects', 'team', 'contact'];
+                let current = 'home';
+                sections.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && window.scrollY >= el.offsetTop - 200) current = id;
+                });
+                navLinks.forEach(a => {
+                    a.classList.toggle('active', a.getAttribute('data-section') === current);
+                });
+            }
+
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('open');
+                navPill.classList.toggle('open');
+            });
+            navLinks.forEach(a => {
+                a.addEventListener('click', () => {
+                    hamburger.classList.remove('open');
+                    navPill.classList.remove('open');
+                });
+            });
+
+            // ─────────────────── SMOOTH SCROLL ───────────────────
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+            // ─────────────────── PROJECTS CAROUSEL ───────────────────
+            const projDeck = document.getElementById('projDeck');
+            let projIndex = 0;
+
+            function renderProjectCards() {
+                projDeck.innerHTML = '';
+                const total = projects.length;
+                if (total === 0) {
+                    projDeck.innerHTML =
+                        '<p style="color:#888;text-align:center;width:100%;">No projects yet. Add some via the admin panel.</p>';
+                    return;
+                }
+                projects.forEach((p, i) => {
+                    const card = document.createElement('div');
+                    card.className = 'project-card';
+                    const relPos = ((i - projIndex + total) % total);
+                    const offset = relPos > total / 2 ? relPos - total : relPos;
+                    const absOff = Math.abs(offset);
+                    const zIdx = total - absOff;
+                    card.style.zIndex = zIdx;
+                    const translateX = offset * 35;
+                    const translateY = absOff * 14;
+                    const rotate = offset * 8;
+                    const scale = 1 - absOff * 0.06;
+                    card.style.transform =
+                        `translateX(${translateX}px) translateY(${translateY}px) rotate(${rotate}deg) scale(${scale})`;
+                    card.style.opacity = absOff > 3 ? 0 : (1 - absOff * 0.2);
+                    if (offset === 0) card.classList.add('active-card');
+                    card.innerHTML = `
+                <div class="card-glow"></div>
+                <span class="cat">${p.cat}</span>
+                <h3>${p.name}</h3>
+                <p>${p.desc}</p>
+              `;
+                    card.addEventListener('click', () => {
+                        projIndex = i;
+                        renderProjectCards();
+                    });
+                    projDeck.appendChild(card);
+                });
+            }
+
+            document.getElementById('projPrev').addEventListener('click', () => {
+                projIndex = (projIndex - 1 + projects.length) % projects.length;
+                renderProjectCards();
+            });
+            document.getElementById('projNext').addEventListener('click', () => {
+                projIndex = (projIndex + 1) % projects.length;
+                renderProjectCards();
+            });
+            renderProjectCards();
+
+            // ─────────────────── TEAM CAROUSEL ───────────────────
+            const teamTrack = document.getElementById('teamTrack');
+            let teamIndex = 0;
+
+            function renderTeamCarousel() {
+                teamTrack.innerHTML = '';
+                const total = team.length;
+                if (total === 0) {
+                    teamTrack.innerHTML =
+                        '<p style="color:#888;text-align:center;width:100%;">No team members yet.</p>';
+                    return;
+                }
+                const displayOrder = [];
+                for (let i = 0; i < total; i++) {
+                    displayOrder.push((teamIndex + i) % total);
+                }
+                displayOrder.forEach((ti, idx) => {
+                    const m = team[ti];
+                    const card = document.createElement('div');
+                    card.className = 'team-card';
+                    const centerIdx = Math.floor(total / 2);
+                    if (idx === centerIdx) card.classList.add('center');
+                    card.innerHTML = `
+                <img src="${m.img}" alt="${m.name}" loading="lazy" onerror="this.src='https://picsum.photos/seed/fallback${ti}/200/200'">
+                <h4>${m.name}</h4>
+                <span>${m.role}</span>
+              `;
+                    card.addEventListener('click', () => {
+                        teamIndex = ti;
+                        renderTeamCarousel();
+                    });
+                    teamTrack.appendChild(card);
+                });
+            }
+
+            document.getElementById('teamPrev').addEventListener('click', () => {
+                teamIndex = (teamIndex - 1 + team.length) % team.length;
+                renderTeamCarousel();
+            });
+            document.getElementById('teamNext').addEventListener('click', () => {
+                teamIndex = (teamIndex + 1) % team.length;
+                renderTeamCarousel();
+            });
+            renderTeamCarousel();
+
+            // ─────────────────── STATS COUNTER ───────────────────
+            const statNumbers = document.querySelectorAll('.stat-number');
+            let statsAnimated = false;
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !statsAnimated) {
+                        statsAnimated = true;
+                        statNumbers.forEach(el => {
+                            const target = parseInt(el.getAttribute('data-target'));
+                            const duration = 2000;
+                            const start = performance.now();
+                            const initial = 0;
+
+                            function update(ts) {
+                                const elapsed = ts - start;
+                                const progress = Math.min(elapsed / duration, 1);
+                                const eased = 1 - Math.pow(1 - progress, 4);
+                                el.textContent = Math.floor(initial + (target - initial) * eased) +
+                                    '+';
+                                if (progress < 1) requestAnimationFrame(update);
+                            }
+                            requestAnimationFrame(update);
+                        });
+                    }
+                });
+            }, { threshold: 0.4 });
+            const statsSection = document.getElementById('stats');
+            if (statsSection) statsObserver.observe(statsSection);
+
+            // ─────────────────── TESTIMONIALS ───────────────────
+            const testimonials = [
+                { stars: 5, text: 'NexusDigital transformed our online presence. The web app they built increased our conversions by 200%. Truly world-class work!',
+                    author: 'Sarah Johnson', role: 'CEO, TechVentures' },
+                { stars: 5,
+                    text: 'Their AI chatbot solution saved us $500k annually in support costs. The team is brilliant and responsive.',
+                    author: 'Michael Torres', role: 'CTO, FinServe Global' },
+                { stars: 5,
+                    text: 'The UI/UX redesign was stunning. Our users love the new interface and engagement metrics are through the roof.',
+                    author: 'Emily Chang', role: 'Product Lead, DesignHub' },
+                { stars: 5,
+                    text: 'Reliable cloud hosting with zero downtime since migration. Their DevOps team is top-notch.',
+                    author: 'Raj Patel', role: 'Infrastructure Manager, CloudScale' },
+            ];
+            const testContainer = document.getElementById('testimonialContainer');
+            const testDots = document.getElementById('testDots');
+            let testIndex = 0;
+            let testInterval;
+
+            function renderTestimonials() {
+                testContainer.innerHTML = testimonials
+                    .map((t, i) => {
+                        const starsHTML = '★'.repeat(t.stars) + '☆'.repeat(5 - t.stars);
+                        return `<div class="testimonial-slide${i === testIndex ? ' active' : ''}">
+                  <div class="stars">${starsHTML}</div>
+                  <p>"${t.text}"</p>
+                  <div class="author">${t.author}</div>
+                  <div class="role">${t.role}</div>
+                </div>`;
+                    })
+                    .join('');
+                testDots.innerHTML = testimonials
+                    .map(
+                        (_, i) =>
+                        `<span style="width:10px;height:10px;border-radius:50%;display:inline-block;cursor:pointer;background:${i===testIndex?'var(--purple)':'rgba(255,255,255,0.2)'};transition:var(--transition);" data-idx="${i}"></span>`
+                        )
+                    .join('');
+                testDots.querySelectorAll('span').forEach(dot => {
+                    dot.addEventListener('click', () => {
+                        testIndex = parseInt(dot.getAttribute('data-idx'));
+                        renderTestimonials();
+                        resetTestInterval();
+                    });
+                });
+            }
+
+            function nextTestimonial() {
+                testIndex = (testIndex + 1) % testimonials.length;
+                renderTestimonials();
+            }
+
+            function resetTestInterval() {
+                clearInterval(testInterval);
+                testInterval = setInterval(nextTestimonial, 4500);
+            }
+            renderTestimonials();
+            resetTestInterval();
+
+            // ─────────────────── CONTACT FORM ───────────────────
+            const contactForm = document.getElementById('contactForm');
+            const formFeedback = document.getElementById('formFeedback');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('cfName').value.trim();
+                const email = document.getElementById('cfEmail').value.trim();
+                const message = document.getElementById('cfMessage').value.trim();
+                if (!name || !email || !message) return;
+                messages.push({
+                    id: Date.now(),
+                    name,
+                    email,
+                    message,
+                    date: new Date().toISOString()
+                });
+                setStore(LS_KEYS.messages, messages);
+                formFeedback.style.display = 'block';
+                formFeedback.textContent = '✓ Message sent successfully! We\'ll get back to you soon.';
+                contactForm.reset();
+                setTimeout(() => { formFeedback.style.display = 'none'; }, 4000);
+            });
+
+            // ─────────────────── ADMIN PANEL ───────────────────
+            const adminOverlay = document.getElementById('adminOverlay');
+            const adminContent = document.getElementById('adminContent');
+            const adminClose = document.getElementById('adminClose');
+            let adminLoggedIn = false;
+
+            function showPasswordModal() {
+                adminContent.innerHTML = `
+              <div class="password-modal">
+                <h3 style="margin-bottom:8px;">🔐 Admin Access</h3>
+                <p style="color:#999;font-size:0.85rem;">Enter the admin password to continue.</p>
+                <input type="password" id="adminPassInput" placeholder="Password">
+                <br>
+                <button id="adminPassSubmit">Unlock</button>
+                <p id="adminPassError" style="color:#ef4444;font-size:0.8rem;margin-top:8px;display:none;"></p>
+              </div>`;
+                document.getElementById('adminPassSubmit').addEventListener('click', () => {
+                    const pw = document.getElementById('adminPassInput').value;
+                    if (pw === 'admin2024') {
+                        adminLoggedIn = true;
+                        renderAdminDashboard();
+                    } else {
+                        const err = document.getElementById('adminPassError');
+                        err.style.display = 'block';
+                        err.textContent = 'Incorrect password.';
+                    }
+                });
+                document.getElementById('adminPassInput').addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') document.getElementById('adminPassSubmit').click();
+                });
+            }
+
+            function renderAdminDashboard() {
+                adminContent.innerHTML = `
+              <div class="admin-panel">
+                <h2>🛠 Admin Dashboard</h2>
+                <div class="admin-tabs">
+                  <button class="admin-tab active" data-pane="pane-msgs">📩 Messages (${messages.length})</button>
+                  <button class="admin-tab" data-pane="pane-projects">📁 Projects (${projects.length})</button>
+                  <button class="admin-tab" data-pane="pane-team">👥 Team (${team.length})</button>
+                </div>
+                <div class="admin-content-pane active" id="pane-msgs"></div>
+                <div class="admin-content-pane" id="pane-projects"></div>
+                <div class="admin-content-pane" id="pane-team"></div>
+              </div>`;
+                setupAdminTabs();
+                renderMessagesPane();
+                renderProjectsPane();
+                renderTeamPane();
+            }
+
+            function setupAdminTabs() {
+                const tabs = adminContent.querySelectorAll('.admin-tab');
+                const panes = adminContent.querySelectorAll('.admin-content-pane');
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        tabs.forEach(t => t.classList.remove('active'));
+                        tab.classList.add('active');
+                        panes.forEach(p => p.classList.remove('active'));
+                        const target = adminContent.querySelector('#' + tab.getAttribute(
+                            'data-pane'));
+                        if (target) target.classList.add('active');
+                    });
+                });
+            }
+
+            function renderMessagesPane() {
+                const pane = document.getElementById('pane-msgs');
+                if (!pane) return;
+                if (messages.length === 0) {
+                    pane.innerHTML = '<p style="color:#888;">No messages yet.</p>';
+                    return;
+                }
+                pane.innerHTML = messages
+                    .slice()
+                    .reverse()
+                    .map(
+                        m => `
+                <div class="admin-item">
+                  <div>
+                    <strong>${m.name}</strong> — <span style="color:#aaa;">${m.email}</span>
+                    <p style="margin-top:4px;color:#ccc;">${m.message}</p>
+                    <small style="color:#666;">${new Date(m.date).toLocaleString()}</small>
+                  </div>
+                  <button data-del="${m.id}">🗑 Delete</button>
+                </div>`
+                    )
+                    .join('');
+                pane.querySelectorAll('button[data-del]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = parseInt(btn.getAttribute('data-del'));
+                        messages = messages.filter(m => m.id !== id);
+                        persistAll();
+                        renderAdminDashboard();
+                    });
+                });
+            }
+
+            function renderProjectsPane() {
+                const pane = document.getElementById('pane-projects');
+                if (!pane) return;
+                pane.innerHTML = projects
+                    .map(
+                        p => `
+                <div class="admin-item">
+                  <div><strong>${p.name}</strong> — <span style="color:var(--cyan);">${p.cat}</span><br><small>${p.desc}</small></div>
+                  <div style="display:flex;gap:8px;">
+                    <button class="edit-btn" data-edit-proj="${p.id}">✏️ Edit</button>
+                    <button data-del-proj="${p.id}">🗑 Delete</button>
+                  </div>
+                </div>`
+                    )
+                    .join('');
+                pane.innerHTML += `
+              <div class="admin-form" style="margin-top:20px;border-top:1px solid rgba(255,255,255,0.08);padding-top:16px;">
+                <h4 style="margin-bottom:8px;">➕ Add / Edit Project</h4>
+                <input type="text" id="projName" placeholder="Project Name">
+                <input type="text" id="projCat" placeholder="Category (e.g. Web App)">
+                <input type="text" id="projDesc" placeholder="Short description">
+                <input type="hidden" id="projEditId" value="">
+                <button id="projSaveBtn">Save Project</button>
+              </div>`;
+                pane.querySelectorAll('button[data-del-proj]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = parseInt(btn.getAttribute('data-del-proj'));
+                        projects = projects.filter(p => p.id !== id);
+                        persistAll();
+                        renderAdminDashboard();
+                        renderProjectCards();
+                    });
+                });
+                pane.querySelectorAll('button[data-edit-proj]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = parseInt(btn.getAttribute('data-edit-proj'));
+                        const p = projects.find(pr => pr.id === id);
+                        if (p) {
+                            document.getElementById('projName').value = p.name;
+                            document.getElementById('projCat').value = p.cat;
+                            document.getElementById('projDesc').value = p.desc;
+                            document.getElementById('projEditId').value = id;
+                        }
+                    });
+                });
+                document.getElementById('projSaveBtn').addEventListener('click', () => {
+                    const name = document.getElementById('projName').value.trim();
+                    const cat = document.getElementById('projCat').value.trim();
+                    const desc = document.getElementById('projDesc').value.trim();
+                    const editId = document.getElementById('projEditId').value;
+                    if (!name || !cat || !desc) return;
+                    if (editId) {
+                        const p = projects.find(pr => pr.id === parseInt(editId));
+                        if (p) { p.name = name;
+                            p.cat = cat;
+                            p.desc = desc; }
+                    } else {
+                        projects.push({ id: Date.now(), name, cat, desc });
+                    }
+                    persistAll();
+                    renderAdminDashboard();
+                    renderProjectCards();
+                });
+            }
+
+            function renderTeamPane() {
+                const pane = document.getElementById('pane-team');
+                if (!pane) return;
+                pane.innerHTML = team
+                    .map(
+                        t => `
+                <div class="admin-item">
+                  <div style="display:flex;align-items:center;gap:12px;">
+                    <img src="${t.img}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;" onerror="this.src='https://picsum.photos/seed/fb${t.id}/200/200'">
+                    <div><strong>${t.name}</strong> — ${t.role}</div>
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <button class="edit-btn" data-edit-team="${t.id}">✏️ Edit</button>
+                    <button data-del-team="${t.id}">🗑 Delete</button>
+                  </div>
+                </div>`
+                    )
+                    .join('');
+                pane.innerHTML += `
+              <div class="admin-form" style="margin-top:20px;border-top:1px solid rgba(255,255,255,0.08);padding-top:16px;">
+                <h4 style="margin-bottom:8px;">➕ Add / Edit Team Member</h4>
+                <input type="text" id="teamName" placeholder="Full Name">
+                <input type="text" id="teamRole" placeholder="Role">
+                <input type="text" id="teamImg" placeholder="Image URL (picsum.photos/seed/.../200/200)">
+                <input type="hidden" id="teamEditId" value="">
+                <button id="teamSaveBtn">Save Member</button>
+              </div>`;
+                pane.querySelectorAll('button[data-del-team]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = parseInt(btn.getAttribute('data-del-team'));
+                        team = team.filter(t => t.id !== id);
+                        persistAll();
+                        renderAdminDashboard();
+                        renderTeamCarousel();
+                    });
+                });
+                pane.querySelectorAll('button[data-edit-team]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = parseInt(btn.getAttribute('data-edit-team'));
+                        const t = team.find(tm => tm.id === id);
+                        if (t) {
+                            document.getElementById('teamName').value = t.name;
+                            document.getElementById('teamRole').value = t.role;
+                            document.getElementById('teamImg').value = t.img;
+                            document.getElementById('teamEditId').value = id;
+                        }
+                    });
+                });
+                document.getElementById('teamSaveBtn').addEventListener('click', () => {
+                    const name = document.getElementById('teamName').value.trim();
+                    const role = document.getElementById('teamRole').value.trim();
+                    const img = document.getElementById('teamImg').value.trim();
+                    const editId = document.getElementById('teamEditId').value;
+                    if (!name || !role || !img) return;
+                    if (editId) {
+                        const t = team.find(tm => tm.id === parseInt(editId));
+                        if (t) { t.name = name;
+                            t.role = role;
+                            t.img = img; }
+                    } else {
+                        team.push({ id: Date.now(), name, role, img });
+                    }
+                    persistAll();
+                    renderAdminDashboard();
+                    renderTeamCarousel();
+                });
+            }
+
+            function openAdmin() {
+                adminOverlay.classList.add('visible');
+                adminLoggedIn = false;
+                showPasswordModal();
+            }
+
+            function closeAdmin() {
+                adminOverlay.classList.remove('visible');
+                adminLoggedIn = false;
+                adminContent.innerHTML = '';
+            }
+
+            adminClose.addEventListener('click', closeAdmin);
+            adminOverlay.addEventListener('click', function(e) {
+                if (e.target === adminOverlay) closeAdmin();
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+                    e.preventDefault();
+                    if (adminOverlay.classList.contains('visible')) {
+                        closeAdmin();
+                    } else {
+                        openAdmin();
+                    }
+                }
+                if (e.key === 'Escape' && adminOverlay.classList.contains('visible')) {
+                    closeAdmin();
+                }
+            });
+
+            // ─────────────────── INTERSECTION OBSERVER FOR SCROLL ANIMATIONS ───────────────────
+            const fadeEls = document.querySelectorAll(
+                '.service-card, .stat-card, .contact-info-card, .glass-card');
+            const fadeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            fadeEls.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                fadeObserver.observe(el);
+            });
+
+            // Trigger initial visibility for elements already in view
+            setTimeout(() => {
+                fadeEls.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight) {
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateY(0)';
+                    }
+                });
+            }, 300);
+
+            // ─────────────────── INIT ───────────────────
+            updateActiveNav();
+            console.log('%c🚀 NexusDigital Ready %c| %cCtrl+Shift+A for Admin',
+                'color:#7c3aed;font-size:1.2rem;', '', 'color:#06b6d4;');
+            console.log('%cAll data stored in localStorage.','color:#888;font-size:0.8rem;');
+        })();
+    </script>
+</body>
+</html>
